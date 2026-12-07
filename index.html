@@ -23,7 +23,7 @@
   })();
 </script>
 </head>
-<body data-lens="all">
+<body>
 
 <a class="skip" href="#main">Skip to content</a>
 
@@ -33,9 +33,10 @@
     <ul>
       <li><a href="#impact">Impact</a></li>
       <li><a href="#cases">Case studies</a></li>
+      <li><a href="#timeline">Timeline</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
+      <li><a href="#projects">Side projects</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -52,33 +53,15 @@
   <div class="wrap">
     <p class="eyebrow">Bogotá, Colombia</p>
     <h1>Edgar David Jiménez</h1>
-    <p class="role">
-      <span data-show="all">Head of Data · Data Engineering Manager · Hands-on Data &amp; ML Engineer</span>
-      <span data-show="leadership">Head of Data · Data Engineering Manager</span>
-      <span data-show="engineering">Senior / Staff Data Engineer · Analytics &amp; ML Engineering</span>
-    </p>
-
-    <div class="lens" role="radiogroup" aria-label="Choose a focus">
-      <span class="lens-label">View as</span>
-      <button type="button" role="radio" aria-checked="true" data-lens-btn="all">Full profile</button>
-      <button type="button" role="radio" aria-checked="false" data-lens-btn="leadership">Leadership</button>
-      <button type="button" role="radio" aria-checked="false" data-lens-btn="engineering">Engineering</button>
-    </div>
+    <p class="role">Head of Data · Data Engineering Manager · Hands-on Data &amp; ML Engineer</p>
 
     <div class="summary">
-      <p data-show="all">
-        I lead the data team of a multi-tenant credit-card and lending platform serving fintechs and banks in Latin America, and I still design and build the core systems myself.
-        I own the card-clearing platform (3 external processors, 8 production tenants, 4.8M+ transactions), the versioned datamarts that run for 20 production tenants from one codebase,
-        and the reliability and AI practices of the team. I report to the CTO and work with the COO on every client account.
+      <p>
+        I lead the data team of a multi-tenant credit-card and lending platform serving fintechs and banks in Latin America, and I still design and build its core systems myself.
+        On the management side, I grew the team's impact through heavy attrition, turned data infrastructure into a revenue line and brought AI into the team's daily work.
+        On the engineering side, I own the card-clearing platform for three external processors, the versioned datamarts that run for 20 production tenants from one codebase, and the reliability practice behind them.
       </p>
-      <p data-show="leadership">
-        Data leader who took a credit-card and lending data platform from a single-service pipeline to the system of record for 10+ fintech and bank tenants, scaling reporting from launch to 100,000+ active customers.
-        I kept engineering output growing through 38% team attrition, raised impact per change 12%, turned data infrastructure into a new revenue line and led AI adoption in the team — reporting directly to the CTO and COO.
-      </p>
-      <p data-show="engineering">
-        Data and ML engineer focused on financial correctness at scale: card clearing, interest and fees, statements and tax invoices across tenants and billions of rows.
-        I build event-driven ingestion on AWS and GCP, SQL-first data products in BigQuery, Terraform-managed releases and production ML systems, and I use AI agents daily for engineering and analysis.
-      </p>
+      <p class="focus-legend"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span> Every case study and project below is labeled with the side of the work it shows.</p>
     </div>
 
     <div class="cta">
@@ -97,46 +80,46 @@
     <p class="lead">Every figure links to the case study that explains how it was achieved and measured.</p>
 
     <div class="kpis">
-      <a class="kpi" href="#case-clearing" data-lens="leadership engineering">
+      <a class="kpi" href="#case-clearing">
         <span class="kpi-tag">Clearing</span>
         <span class="kpi-num" data-target="4.8" data-decimals="1" data-suffix="M+">4.8M+</span>
         <span class="kpi-label">card transactions cleared across 3 processors, 8 tenants and 2 countries</span>
         <span class="kpi-sub">≈ USD 160M at current rates</span>
       </a>
-      <a class="kpi" href="#case-releases" data-lens="leadership engineering">
+      <a class="kpi" href="#case-releases">
         <span class="kpi-tag">Platform</span>
         <span class="kpi-num" data-target="20" data-suffix="">20</span>
         <span class="kpi-label">production tenants running the datamarts from one versioned codebase</span>
       </a>
-      <a class="kpi" href="#case-products" data-lens="leadership engineering">
+      <a class="kpi" href="#case-products">
         <span class="kpi-tag">Scale</span>
         <span class="kpi-num" data-target="100" data-suffix="K+">100K+</span>
         <span class="kpi-label">active customers on the digital-banking reporting platform, from launch</span>
       </a>
-      <a class="kpi" href="#case-history" data-lens="engineering">
+      <a class="kpi" href="#case-history">
         <span class="kpi-tag">Efficiency</span>
         <span class="kpi-num" data-target="180" data-suffix="×">180×</span>
         <span class="kpi-label">less storage for financial history</span>
         <span class="kpi-sub">5.2 TB → 29 GB per year</span>
       </a>
-      <a class="kpi" href="#case-team" data-lens="leadership">
+      <a class="kpi" href="#case-team">
         <span class="kpi-tag">Team</span>
         <span class="kpi-num" data-target="12" data-prefix="+" data-suffix="%">+12%</span>
         <span class="kpi-label">engineering impact per change while absorbing 38% attrition</span>
       </a>
-      <a class="kpi" href="#case-team" data-lens="leadership">
+      <a class="kpi" href="#case-team">
         <span class="kpi-tag">Quality</span>
         <span class="kpi-num" data-target="40" data-suffix="%">40%</span>
         <span class="kpi-label">of the team's changes reviewed by me, median wait 2 hours</span>
         <span class="kpi-sub">1,180+ merge requests</span>
       </a>
-      <a class="kpi" href="#case-reliability" data-lens="leadership engineering">
+      <a class="kpi" href="#case-reliability">
         <span class="kpi-tag">Reliability</span>
         <span class="kpi-num" data-target="99.3" data-decimals="1" data-suffix="%">99.3%</span>
         <span class="kpi-label">of scheduled production runs finish successfully</span>
         <span class="kpi-sub">4,267 runs in 30 days</span>
       </a>
-      <a class="kpi" href="#case-ai" data-lens="leadership engineering">
+      <a class="kpi" href="#case-ai">
         <span class="kpi-tag">AI adoption</span>
         <span class="kpi-num" data-target="39" data-suffix="%">39%</span>
         <span class="kpi-label">estimated AI-assisted changes in the team, up from 9%</span>
@@ -150,7 +133,7 @@
 <section id="cases" class="section alt">
   <div class="wrap">
     <h2>Case studies</h2>
-    <p class="lead">Context, what I did and the measured result. Click a card to expand it, or filter by a skill in the <a href="#skills">skills</a> section.</p>
+    <p class="lead">The ten pieces of work I am proudest of: context, what I did and the measured result. Click a card to expand it, or filter by a skill in the <a href="#skills">skills</a> section.</p>
 
     <div class="filter-banner" id="filter-banner" hidden>
       Showing case studies that use <strong id="filter-name"></strong>
@@ -163,8 +146,9 @@
 
     <div class="cases">
 
-      <details class="case" id="case-clearing" data-lens="leadership engineering" data-tags="AWS Lambda,DynamoDB,S3,GCP,Python,Event-driven,Architecture,Fintech">
+      <details class="case" id="case-clearing" data-focus="leadership engineering" data-tags="AWS Lambda,DynamoDB,S3,GCP,Python,Event-driven,Architecture,Fintech">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">Platform ownership · 2024 – present</span>
           <span class="case-title">Multi-processor card clearing platform</span>
           <span class="case-result">4.8M+ transactions · COP 430B + MXN 695M (≈ USD 160M) · 140K+ customers</span>
@@ -174,7 +158,7 @@
             <div><h4>Context</h4><p>Card issuers on the platform receive daily clearing files from external card processors. Every file has to become the right loan, advance, payment or reversal in the credit core, exactly once, for each tenant and currency.</p></div>
             <div><h4>What I did</h4>
               <ul>
-                <li>Designed and own the clearing platform for 3 external processors (Dock, Pomelo, Paymentology) and 8 production tenants in Colombia and Mexico.</li>
+                <li>Designed and own the clearing platform for 3 external card processors and 8 production tenants in Colombia and Mexico.</li>
                 <li>Event-driven pipeline: S3-triggered classification Lambdas, file processing, a DynamoDB Streams chain that feeds the credit core, and a GCP processor for one of the processors.</li>
                 <li>Handled multi-part (multi-clearing) presentments and wrote a replayable reprocessing method that needs no changes in the core.</li>
                 <li>Every record carries its origin, so clearing volume, amounts and failures are measurable per tenant at any time.</li>
@@ -192,8 +176,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-releases" data-lens="leadership engineering" data-tags="Terraform,BigQuery,Cloud Run,Python,SQL,Architecture,Data products">
+      <details class="case" id="case-releases" data-focus="leadership engineering" data-tags="Terraform,BigQuery,Cloud Run,Python,SQL,Architecture,Data products">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">Architecture · 2023 – present</span>
           <span class="case-title">Versioned release system for multi-tenant datamarts</span>
           <span class="case-result">20 production tenants · one codebase · version pinned per tenant</span>
@@ -219,8 +204,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-history" data-lens="engineering" data-tags="BigQuery,SQL,Data modeling,SCD2,Architecture">
+      <details class="case" id="case-history" data-focus="engineering" data-tags="BigQuery,SQL,Data modeling,SCD2,Architecture">
         <summary>
+          <span class="case-badges"><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">Data modeling · 2026</span>
           <span class="case-title">Charge history as an append-only SCD2 log</span>
           <span class="case-result">~180× less storage · 5.2 TB → 29 GB per year</span>
@@ -245,8 +231,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-memory" data-lens="engineering" data-tags="Python,BigQuery,Cloud Run,Performance,pandas">
+      <details class="case" id="case-memory" data-focus="engineering" data-tags="Python,BigQuery,Cloud Run,Performance,pandas">
         <summary>
+          <span class="case-badges"><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">Performance · 2026</span>
           <span class="case-title">Breaking the 32 GB memory ceiling of the datamart ETL</span>
           <span class="case-result">Peak memory 30.8 GB → 328 MB · run time 21.5 → 2.1 min</span>
@@ -273,8 +260,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-correctness" data-lens="leadership engineering" data-tags="SQL,BigQuery,Fintech,Data quality">
+      <details class="case" id="case-correctness" data-focus="leadership engineering" data-tags="SQL,BigQuery,Fintech,Data quality">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">Financial correctness · 2025 – 2026</span>
           <span class="case-title">Finding and fixing money errors at scale</span>
           <span class="case-result">≈ USD 82K of interest corrected · 1.9M charges recovered in reports · 7,500 duplicate tax invoices stopped</span>
@@ -301,8 +289,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-reliability" data-lens="leadership engineering" data-tags="GCP,Terraform,Cloud Monitoring,Reliability,Python">
+      <details class="case" id="case-reliability" data-focus="leadership engineering" data-tags="GCP,Terraform,Cloud Monitoring,Reliability,Python">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">Reliability · 2023 – present</span>
           <span class="case-title">Alerting and reliability practice</span>
           <span class="case-result">From the first alert policy to ~100 · 99.3% of scheduled runs succeed</span>
@@ -328,8 +317,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-ai" data-lens="leadership engineering" data-tags="AI agents,LLMs,MCP,Leadership,Statistics">
+      <details class="case" id="case-ai" data-focus="leadership engineering" data-tags="AI agents,LLMs,MCP,Leadership,Statistics">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">AI adoption · 2026</span>
           <span class="case-title">Bringing AI agents into the team's engineering</span>
           <span class="case-result">Estimated AI-assisted changes 9% → 39% · impact per change +10% · throughput steady</span>
@@ -356,8 +346,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-team" data-lens="leadership" data-tags="Leadership,Hiring,Delegation,Code review">
+      <details class="case" id="case-team" data-focus="leadership" data-tags="Leadership,Hiring,Delegation,Code review">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span></span>
           <span class="case-kicker">Team leadership · 2023 – present</span>
           <span class="case-title">Growing impact through 38% attrition</span>
           <span class="case-result">Impact per change +12% · my share of output 31% → 15% · review wait 2 hours</span>
@@ -385,8 +376,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-products" data-lens="leadership" data-tags="BigQuery,Data products,LLMs,BI,Leadership">
+      <details class="case" id="case-products" data-focus="leadership" data-tags="BigQuery,Data products,LLMs,BI,Leadership">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span></span>
           <span class="case-kicker">Data products · 2023 – present</span>
           <span class="case-title">From internal pipeline to revenue-generating data products</span>
           <span class="case-result">New revenue line · 100K+ active customers on the reporting platform</span>
@@ -412,8 +404,9 @@
         </div>
       </details>
 
-      <details class="case" id="case-analytics" data-lens="leadership engineering" data-tags="LLMs,Statistics,Python,Leadership">
+      <details class="case" id="case-analytics" data-focus="leadership engineering" data-tags="LLMs,Statistics,Python,Leadership">
         <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></span>
           <span class="case-kicker">People analytics · 2026</span>
           <span class="case-title">An unbiased performance framework for engineering teams</span>
           <span class="case-result">3,400+ changes classified blind by 3 AI raters with consensus</span>
@@ -442,12 +435,254 @@
   </div>
 </section>
 
+<!-- ============================ PROJECT TIMELINE ============================ -->
+<section id="timeline" class="section">
+  <div class="wrap">
+    <h2>Project timeline</h2>
+    <p class="lead">Projects I built or led, year by year. Clients are described, not named, and internal figures are left out.</p>
+    <div class="chips tp-filter" role="group" aria-label="Filter projects by area"><button type="button" class="chip active" data-cat-btn="all" aria-pressed="true">All</button><button type="button" class="chip" data-cat-btn="clearing" aria-pressed="false">Clearing &amp; payments</button><button type="button" class="chip" data-cat-btn="datamarts" aria-pressed="false">Datamarts &amp; reporting</button><button type="button" class="chip" data-cat-btn="infra" aria-pressed="false">Platform &amp; infrastructure</button><button type="button" class="chip" data-cat-btn="ai" aria-pressed="false">ML &amp; AI</button><button type="button" class="chip" data-cat-btn="reliability" aria-pressed="false">Reliability</button><button type="button" class="chip" data-cat-btn="leadership" aria-pressed="false">Leadership</button><button type="button" class="chip" data-cat-btn="energy" aria-pressed="false">Energy</button></div>
+    <div class="tp-years">
+      <div class="tp-year">
+        <h3 class="tp-year-label">2026</h3>
+        <ul class="tp-list">
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2026</span><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></div>
+            <h4>SQL-native datamart engine and full charge history</h4>
+            <p>Led datamart versions 1.2.0 (tables assembled inside BigQuery: run time 21.5 → 2.1 min) and 1.2.1 (append-only charge history), plus version 2.0 for a lender in Mexico.</p>
+            <p class="stack">BigQuery · SQL · Python · Terraform</p>
+          </li>
+          <li class="tp" data-cat="clearing">
+            <div class="tp-meta"><span class="tp-date">2026</span><span class="badge-eng">Engineering</span></div>
+            <h4>Clearing for a third card processor</h4>
+            <p>Built version 1 of the clearing integration for a new processor, with a detailed classification of every settlement movement type.</p>
+            <p class="stack">AWS Lambda · S3 · Python</p>
+          </li>
+          <li class="tp" data-cat="clearing">
+            <div class="tp-meta"><span class="tp-date">2026</span><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></div>
+            <h4>Clearing reconciliation service</h4>
+            <p>Deployed a service that matches clearing records, such as refunds, with the original purchases so mismatches are caught before they reach customers.</p>
+            <p class="stack">Cloud Run · BigQuery · Python</p>
+          </li>
+          <li class="tp" data-cat="clearing">
+            <div class="tp-meta"><span class="tp-date">2026</span><span class="badge-eng">Engineering</span></div>
+            <h4>Associated transactions and credit notes for a digital bank</h4>
+            <p>Automated the handling of associated card transactions and released version 2 of credit notes.</p>
+            <p class="stack">Python · BigQuery · AWS</p>
+          </li>
+          <li class="tp" data-cat="leadership">
+            <div class="tp-meta"><span class="tp-date">2026</span><span class="badge-lead">Leadership</span></div>
+            <h4>Card issuers launched in Colombia and Mexico</h4>
+            <p>Led the data side of new card issuers going to production: clearing, database copy, datamarts and monitoring per tenant.</p>
+            <p class="stack">Terraform · GCP · AWS</p>
+          </li>
+          <li class="tp" data-cat="ai">
+            <div class="tp-meta"><span class="tp-date">2026</span><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></div>
+            <h4>AI adoption and engineering analytics</h4>
+            <p>Brought AI coding agents and MCP integrations into the team's engineering and code review, and built a blind, rubric-based classification of the team's full change history to measure impact.</p>
+            <p class="stack">AI agents · MCP · LLMs · Python</p>
+          </li>
+        </ul>
+      </div>
+      <div class="tp-year">
+        <h3 class="tp-year-label">2025</h3>
+        <ul class="tp-list">
+          <li class="tp" data-cat="clearing">
+            <div class="tp-meta"><span class="tp-date">2025</span><span class="badge-eng">Engineering</span></div>
+            <h4>Multi-clearing support</h4>
+            <p>Added processing of multi-part (partial and final) card presentments to the clearing platform, with a replayable reprocessing method.</p>
+            <p class="stack">AWS Lambda · DynamoDB Streams · Python</p>
+          </li>
+          <li class="tp" data-cat="clearing">
+            <div class="tp-meta"><span class="tp-date">2025</span><span class="badge-eng">Engineering</span></div>
+            <h4>International transactions in clearing</h4>
+            <p>Extended clearing with exchange rate and country for international card transactions.</p>
+            <p class="stack">Python · AWS</p>
+          </li>
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2025</span><span class="badge-eng">Engineering</span></div>
+            <h4>Regulatory reports for a digital bank</h4>
+            <p>Built and deployed regulatory reports and a change to the minimum-payment calculation for a credit-card issuer in Colombia.</p>
+            <p class="stack">BigQuery · SQL · Python</p>
+          </li>
+          <li class="tp" data-cat="leadership">
+            <div class="tp-meta"><span class="tp-date">2025</span><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></div>
+            <h4>Onboarding of new tenants in Mexico and Colombia</h4>
+            <p>Led the data onboarding of several new card issuers: clearing, database copies, datamarts and reports.</p>
+            <p class="stack">Terraform · BigQuery · AWS</p>
+          </li>
+          <li class="tp" data-cat="reliability">
+            <div class="tp-meta"><span class="tp-date">2025</span><span class="badge-eng">Engineering</span></div>
+            <h4>Clearing processor ETL and dataset monitoring</h4>
+            <p>Added an ETL for the clearing file processor and dataset monitoring with alerts.</p>
+            <p class="stack">Cloud Functions · Cloud Monitoring · BigQuery</p>
+          </li>
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2025</span><span class="badge-eng">Engineering</span></div>
+            <h4>Credit-card and lending datamart releases</h4>
+            <p>Released credit-card datamart 1.1.x and lending datamart 4.3–4.4 across tenants.</p>
+            <p class="stack">BigQuery · SQL · Terraform</p>
+          </li>
+        </ul>
+      </div>
+      <div class="tp-year">
+        <h3 class="tp-year-label">2024</h3>
+        <ul class="tp-list">
+          <li class="tp" data-cat="clearing">
+            <div class="tp-meta"><span class="tp-date">2024</span><span class="badge-eng">Engineering</span></div>
+            <h4>First card-clearing integration</h4>
+            <p>Took the first clearing-files integration from version 0.0.1 to production 1.0.0: classification of daily clearing files into credit operations in the core.</p>
+            <p class="stack">AWS Lambda · S3 · DynamoDB · Python</p>
+          </li>
+          <li class="tp" data-cat="clearing">
+            <div class="tp-meta"><span class="tp-date">2024</span><span class="badge-eng">Engineering</span></div>
+            <h4>Clearing classifier for a second processor</h4>
+            <p>Built the clearing classifier 1.0.0 and its quality rules for a second card processor.</p>
+            <p class="stack">Python · AWS Lambda</p>
+          </li>
+          <li class="tp" data-cat="infra">
+            <div class="tp-meta"><span class="tp-date">2024</span><span class="badge-eng">Engineering</span></div>
+            <h4>Terraform module for credit-card and lending datamarts</h4>
+            <p>Wrote the infrastructure code that deploys credit-card and lending datamarts per tenant, the base of today's versioned release system.</p>
+            <p class="stack">Terraform · Cloud Run · BigQuery</p>
+          </li>
+          <li class="tp" data-cat="infra">
+            <div class="tp-meta"><span class="tp-date">2024</span><span class="badge-eng">Engineering</span></div>
+            <h4>Database copy service for new tenants</h4>
+            <p>Rolled out the database copy from the core (RDS) to BigQuery, with structured logging, to new tenants.</p>
+            <p class="stack">Python · AWS RDS · BigQuery</p>
+          </li>
+          <li class="tp" data-cat="ai">
+            <div class="tp-meta"><span class="tp-date">2024</span><span class="badge-eng">Engineering</span></div>
+            <h4>Geocoding API</h4>
+            <p>Added a geocoding API to the geodata service used as input for models.</p>
+            <p class="stack">Python · GCP</p>
+          </li>
+          <li class="tp" data-cat="leadership">
+            <div class="tp-meta"><span class="tp-date">2024 – present</span><span class="badge-lead">Leadership</span></div>
+            <h4>Running the team</h4>
+            <p>Delegation, a review gate on the team's changes, and hiring for the data team.</p>
+            <p class="stack">People management · code review</p>
+          </li>
+        </ul>
+      </div>
+      <div class="tp-year">
+        <h3 class="tp-year-label">2023</h3>
+        <ul class="tp-list">
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2023</span><span class="badge-eng">Engineering</span></div>
+            <h4>Multi-tenant datamart product, version 1.0</h4>
+            <p>Designed the datamart product: repository structure, star schema with facts and dimensions, the Terraform datamart module and release 1.0.0.</p>
+            <p class="stack">BigQuery · SQL · Python · Terraform</p>
+          </li>
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2023</span><span class="badge-eng">Engineering</span></div>
+            <h4>BNPL datamart for a bank in Peru</h4>
+            <p>Built the datamart service and its orchestrator (version 1.0.0) for a buy-now-pay-later product, from staging to production.</p>
+            <p class="stack">BigQuery · Cloud Functions · Python</p>
+          </li>
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2023</span><span class="badge-eng">Engineering</span></div>
+            <h4>Datamart for a gaming company</h4>
+            <p>Built the first datamart version and its dimension ETL for a gaming client.</p>
+            <p class="stack">BigQuery · SQL · Python</p>
+          </li>
+          <li class="tp" data-cat="reliability">
+            <div class="tp-meta"><span class="tp-date">2023</span><span class="badge-eng">Engineering</span></div>
+            <h4>First GCP alert policies</h4>
+            <p>Wrote the platform's first alert policies and notification channels as Terraform, in four environments.</p>
+            <p class="stack">Cloud Monitoring · Terraform</p>
+          </li>
+          <li class="tp" data-cat="leadership">
+            <div class="tp-meta"><span class="tp-date">2023</span><span class="badge-lead">Leadership</span></div>
+            <h4>Promotion to Data &amp; Analytics Engineering Manager</h4>
+            <p>After being the team's highest-output engineer, took over the data and analytics engineering team in December 2023.</p>
+            <p class="stack">Leadership</p>
+          </li>
+        </ul>
+      </div>
+      <div class="tp-year">
+        <h3 class="tp-year-label">2022</h3>
+        <ul class="tp-list">
+          <li class="tp" data-cat="infra">
+            <div class="tp-meta"><span class="tp-date">2022</span><span class="badge-eng">Engineering</span></div>
+            <h4>Data platform for a payments fintech</h4>
+            <p>Built production infrastructure, exception cleaning and data-quality processes, and a machine-learning score pipeline over SQS.</p>
+            <p class="stack">AWS SQS · Lambda · GCP · BigQuery · Python</p>
+          </li>
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2022</span><span class="badge-eng">Engineering</span></div>
+            <h4>Reporting for a microfinance institution</h4>
+            <p>Built account statements, balances and user reports from DynamoDB to BigQuery.</p>
+            <p class="stack">DynamoDB · BigQuery · SQL</p>
+          </li>
+          <li class="tp" data-cat="infra">
+            <div class="tp-meta"><span class="tp-date">2022</span><span class="badge-eng">Engineering</span></div>
+            <h4>Data infrastructure for a global bank</h4>
+            <p>Set up the initial data infrastructure for a project with a global bank.</p>
+            <p class="stack">Terraform · GCP</p>
+          </li>
+          <li class="tp" data-cat="ai">
+            <div class="tp-meta"><span class="tp-date">2021 – 2023</span><span class="badge-eng">Engineering</span></div>
+            <h4>Real-time scoring APIs for a major bank in Mexico</h4>
+            <p>Shipped segmentation, clustering, classification and business-rule APIs that reached 10,000+ customers, integrated with the credit bureau.</p>
+            <p class="stack">FastAPI · Python · ML · GCP</p>
+          </li>
+          <li class="tp" data-cat="ai">
+            <div class="tp-meta"><span class="tp-date">2021 – 2023</span><span class="badge-eng">Engineering</span></div>
+            <h4>Async geodata scraper</h4>
+            <p>Replaced a paid third-party tool with an in-house scraper that scales to 100,000+ concurrent requests.</p>
+            <p class="stack">Python · Node.js · asyncio</p>
+          </li>
+          <li class="tp" data-cat="ai">
+            <div class="tp-meta"><span class="tp-date">2021 – 2023</span><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></div>
+            <h4>ML deployment methodology</h4>
+            <p>Led a working group of 12+ data engineers to standardize how machine-learning models are deployed on GCP.</p>
+            <p class="stack">Vertex AI · Kubeflow · MLflow · GCP</p>
+          </li>
+        </ul>
+      </div>
+      <div class="tp-year">
+        <h3 class="tp-year-label">2021</h3>
+        <ul class="tp-list">
+          <li class="tp" data-cat="infra">
+            <div class="tp-meta"><span class="tp-date">2021</span><span class="badge-eng">Engineering</span></div>
+            <h4>Inter-cloud ingestion for a payments company</h4>
+            <p>Built cross-cloud data copy with AWS SQS and Lambda into GCP.</p>
+            <p class="stack">AWS SQS · Lambda · GCP</p>
+          </li>
+          <li class="tp" data-cat="datamarts">
+            <div class="tp-meta"><span class="tp-date">2021</span><span class="badge-eng">Engineering</span></div>
+            <h4>ETL jobs and warehouse models</h4>
+            <p>Built ETL pipelines and the first warehouse models for clients in consumer goods, B2B retail and mobility analytics.</p>
+            <p class="stack">Python · SQL · BigQuery · AWS Glue</p>
+          </li>
+        </ul>
+      </div>
+      <div class="tp-year">
+        <h3 class="tp-year-label">2019 – 2020</h3>
+        <ul class="tp-list">
+          <li class="tp" data-cat="energy">
+            <div class="tp-meta"><span class="tp-date">2019 – 2020</span><span class="badge-eng">Engineering</span></div>
+            <h4>Transient stability of an oil-field power system</h4>
+            <p>Engineering thesis at Ecopetrol: stability of a power system integrating solar and synchronous generation.</p>
+            <p class="stack">Power systems · simulation</p>
+          </li>
+          <li class="tp" data-cat="energy">
+            <div class="tp-meta"><span class="tp-date">2019 – 2020</span><span class="badge-eng">Engineering</span></div>
+            <h4>Electrical design for oil-field sites</h4>
+            <p>Designed and verified electrical supply, generation and lightning protection for 5+ oil-field and pumping-station sites.</p>
+            <p class="stack">Electrical engineering</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ EXPERIENCE ============================ -->
-<section id="experience" class="section">
+<section id="experience" class="section alt">
   <div class="wrap">
     <h2>Experience</h2>
-    <p class="lead lens-hint" data-show="leadership">Leadership view: management achievements are highlighted.</p>
-    <p class="lead lens-hint" data-show="engineering">Engineering view: technical achievements are highlighted.</p>
 
     <ol class="timeline">
       <li class="tl-item">
@@ -468,7 +703,6 @@
           <li data-focus="engineering">Designed the charge history as an append-only SCD2 log: ~180× less storage. <a href="#case-history">Case</a></li>
           <li data-focus="leadership engineering">Corrected about USD 82K of interest, restored 1.9M charges to client reports and stopped about 7,500 duplicate tax invoices. <a href="#case-correctness">Case</a></li>
           <li data-focus="leadership">Ran end-to-end hiring for the data team and partnered with People/HR on workforce planning.</li>
-          <li data-focus="leadership">Led the response to a client's critical security audit finding and the architecture handover to an external operations team.</li>
           <li data-focus="leadership">Advised client executives on data strategy and on prioritizing project portfolios worth millions of dollars.</li>
         </ul>
       </li>
@@ -520,13 +754,13 @@
 </section>
 
 <!-- ============================ SKILLS ============================ -->
-<section id="skills" class="section alt">
+<section id="skills" class="section">
   <div class="wrap">
     <h2>Skills</h2>
     <p class="lead">Click a highlighted skill to see the case studies where I used it.</p>
 
     <div class="skill-groups">
-      <div class="skill-group" data-lens="leadership">
+      <div class="skill-group">
         <h3>Leadership</h3>
         <div class="chips">
           <button type="button" class="chip" data-skill="Leadership">Team leadership</button>
@@ -538,7 +772,7 @@
           <span class="chip static">Data strategy &amp; governance</span>
         </div>
       </div>
-      <div class="skill-group" data-lens="engineering">
+      <div class="skill-group">
         <h3>Cloud &amp; data platforms</h3>
         <div class="chips">
           <button type="button" class="chip" data-skill="BigQuery">BigQuery</button>
@@ -550,7 +784,7 @@
           <span class="chip static">Dataproc · EMR · Glue · Vertex AI</span>
         </div>
       </div>
-      <div class="skill-group" data-lens="engineering">
+      <div class="skill-group">
         <h3>Engineering</h3>
         <div class="chips">
           <button type="button" class="chip" data-skill="Python">Python</button>
@@ -563,7 +797,7 @@
           <span class="chip static">Airflow · Spark · Dask · Docker · Kubernetes · GitLab CI/CD</span>
         </div>
       </div>
-      <div class="skill-group" data-lens="engineering">
+      <div class="skill-group">
         <h3>Data modeling &amp; quality</h3>
         <div class="chips">
           <button type="button" class="chip" data-skill="Data modeling">Data modeling</button>
@@ -572,7 +806,7 @@
           <button type="button" class="chip" data-skill="Fintech">Fintech &amp; payments data</button>
         </div>
       </div>
-      <div class="skill-group" data-lens="leadership engineering">
+      <div class="skill-group">
         <h3>AI &amp; analytics</h3>
         <div class="chips">
           <button type="button" class="chip" data-skill="AI agents">AI coding agents</button>
@@ -583,7 +817,7 @@
           <span class="chip static">MLflow · Kubeflow · TFX · DVC · W&amp;B</span>
         </div>
       </div>
-      <div class="skill-group" data-lens="leadership engineering">
+      <div class="skill-group">
         <h3>Reliability</h3>
         <div class="chips">
           <button type="button" class="chip" data-skill="Reliability">Reliability</button>
@@ -595,9 +829,9 @@
 </section>
 
 <!-- ============================ PROJECTS ============================ -->
-<section id="projects" class="section">
+<section id="projects" class="section alt">
   <div class="wrap">
-    <h2>Personal projects</h2>
+    <h2>Side projects</h2>
     <div class="projects">
       <article class="project">
         <span class="badge">In progress</span>
@@ -611,7 +845,7 @@
 </section>
 
 <!-- ============================ EDUCATION ============================ -->
-<section id="education" class="section alt">
+<section id="education" class="section">
   <div class="wrap">
     <h2>Education &amp; certifications</h2>
     <div class="edu-grid">
