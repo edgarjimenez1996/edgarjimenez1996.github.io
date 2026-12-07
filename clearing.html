@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card clearing at scale · Edgar David Jiménez</title>
+<meta name="description" content="How card payments work, where 4.8M cleared transactions go, and what the issuer-side platform does with each one.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () { try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+</script>
+<style>
+  .viz-root {
+    --co: #008a9e; --mx: #b8862b; --src: #5b6776;
+    --node-fill: #ffffff; --node-stroke: #c7d2dd; --edge: #9fb0c2; --packet: #b8862b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:where(:not([data-theme="light"])) .viz-root { --co: #1597aa; --mx: #bd923a; --src: #9aa8b8; --node-fill: #152233; --node-stroke: #2c4560; --edge: #4b6480; --packet: #d9b76a; }
+  }
+  :root[data-theme="dark"] .viz-root { --co: #1597aa; --mx: #bd923a; --src: #9aa8b8; --node-fill: #152233; --node-stroke: #2c4560; --edge: #4b6480; --packet: #d9b76a; }
+
+  .viz { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; position: relative; }
+  .viz h3 { margin: 0 0 4px; }
+  .viz .sub { color: var(--muted); margin: 0 0 14px; font-size: .92rem; }
+  .viz svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .85rem; color: var(--text); margin-bottom: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .lbl { fill: var(--text); font: 600 13px var(--font); }
+  .lbl-sub { fill: var(--muted); font: 500 12px var(--font); }
+  .link { fill: none; stroke-opacity: .42; transition: stroke-opacity .15s; cursor: pointer; }
+  .link:hover, .link:focus { stroke-opacity: .8; outline: none; }
+  .node-bar { rx: 3; }
+  .tip { position: absolute; pointer-events: none; background: var(--text); color: var(--bg); font: 500 .82rem/1.35 var(--font); padding: 8px 10px; border-radius: 8px; max-width: 280px; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; z-index: 5; }
+  .tip.show { opacity: 1; transform: none; }
+  .tip b { display: block; margin-bottom: 2px; }
+  details.table-view { margin-top: 12px; font-size: .88rem; }
+  details.table-view table { border-collapse: collapse; margin-top: 8px; }
+  details.table-view td, details.table-view th { padding: 4px 12px 4px 0; text-align: left; border-bottom: 1px solid var(--border); }
+  details.table-view td.n { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Architecture */
+  .arch-node rect { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1.5; rx: 10; transition: stroke .15s; }
+  .arch-node:hover rect, .arch-node:focus rect { stroke: var(--packet); stroke-width: 2.5; }
+  .arch-node { cursor: default; outline: none; }
+  .arch-node .t1 { fill: var(--text); font: 700 13px var(--font); }
+  .arch-node .t2 { fill: var(--muted); font: 500 11.5px var(--font); }
+  .arch-edge { fill: none; stroke: var(--edge); stroke-width: 2; }
+  .arch-edge.dash { stroke-dasharray: 5 5; }
+  .packet { fill: var(--packet); }
+  .lane { fill: var(--muted); font: 700 11px var(--font); letter-spacing: .1em; text-transform: uppercase; }
+  .lane-bg { fill: var(--bg-alt); rx: 14; }
+  .biz { margin: 6px 0 22px; }
+  .biz h4 { margin: 0 0 6px; font-size: 1.05rem; }
+  .biz .intro { margin: 0 0 14px; color: var(--muted); }
+  .flow3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-bottom: 18px; }
+  .flow3 > div { position: relative; padding: 14px 18px 14px 16px; border: 1px solid var(--border); background: var(--bg); }
+  .flow3 > div:first-child { border-radius: 12px 0 0 12px; }
+  .flow3 > div:last-child { border-radius: 0 12px 12px 0; }
+  .flow3 > div + div { border-left: 0; }
+  .flow3 .when { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--navy); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px; }
+  .flow3 .hl { background: var(--surface); border-color: var(--packet); box-shadow: inset 0 0 0 1px var(--packet); }
+  .flow3 .hl .when { background: var(--packet); color: #1d1404; }
+  .flow3 h5 { margin: 0 0 4px; font-size: .95rem; }
+  .flow3 p { margin: 0; font-size: .88rem; color: var(--muted); }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin: 0 0 14px; padding: 0; list-style: none; }
+  .why li { font-size: .9rem; padding-left: 14px; position: relative; }
+  .why li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--packet); }
+  .why b { display: block; }
+  .bridge { font-size: .92rem; margin: 0 0 6px; padding-top: 12px; border-top: 1px solid var(--border); }
+  @media (max-width: 760px) { .flow3, .why { grid-template-columns: 1fr; } .flow3 > div, .flow3 > div:first-child, .flow3 > div:last-child { border-radius: 12px; border-left: 1px solid var(--border); margin-bottom: 8px; } }
+  .net-actor rect { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1.5; rx: 12; }
+  .net-actor .t1 { fill: var(--text); font: 700 13px var(--font); }
+  .net-actor .t2 { fill: var(--muted); font: 500 11px var(--font); }
+  .lifeline { stroke: var(--node-stroke); stroke-width: 1; stroke-dasharray: 3 5; }
+  .phase-bg { fill: var(--bg-alt); rx: 12; }
+  .phase { fill: var(--text); font: 700 12px var(--font); }
+  .phase-when { fill: var(--muted); font: 600 11px var(--font); }
+  .f-info { fill: none; stroke: var(--src); stroke-width: 2; }
+  .f-back { fill: none; stroke: var(--src); stroke-width: 2; stroke-dasharray: 6 5; }
+  .f-money { fill: none; stroke: var(--packet); stroke-width: 2.5; }
+  .flbl { fill: var(--text); font: 600 11px var(--font); }
+  .flbl.money { fill: var(--text); }
+  .mine { fill: var(--packet); fill-opacity: .12; stroke: var(--packet); stroke-width: 1.5; stroke-dasharray: 4 4; rx: 12; }
+  .mine-tag { fill: var(--text); font: 700 11px var(--font); }
+  .dot-info { fill: var(--src); } .dot-money { fill: var(--packet); }
+  .chev { fill: var(--node-fill); stroke: var(--node-stroke); stroke-width: 1.5; transition: stroke .15s; }
+  .chev.hl { stroke: var(--packet); stroke-width: 2; }
+  .arch-node:hover .chev, .arch-node:focus .chev { stroke: var(--packet); stroke-width: 2.5; }
+  .c-num { fill: var(--packet); font: 800 15px var(--font); }
+  .c-t1 { fill: var(--text); font: 700 16px var(--font); }
+  .c-t2 { fill: var(--muted); font: 500 12px var(--font); }
+  .c-layer { fill: var(--bg-alt); rx: 10; }
+  .c-layer-t { fill: var(--text); font: 600 13px var(--font); }
+  .c-out { fill: var(--muted); font: 600 13px var(--font); }
+  .page-title { font-size: clamp(1.8rem, 1.4rem + 2vw, 2.6rem); margin: 8px 0 6px; letter-spacing: -.02em; }
+  .back-link { margin-left: auto; color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 600; }
+  .back-link:hover { color: var(--text); }
+  .preview-note { background: #fff7e0; color: #5a4210; border: 1px solid #ecd9a6; padding: 10px 14px; border-radius: 10px; font-size: .9rem; margin-bottom: 20px; }
+  :root[data-theme="dark"] .preview-note { background: #2a2210; color: #f0deb0; border-color: #5a4a20; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="index.html">EDJ</a>
+    <a class="back-link" href="index.html#case-clearing">← Back to the CV</a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+<main id="main" class="section"><div class="wrap viz-root">
+  <h1 class="page-title">Card clearing at scale</h1>
+  <p class="lead">How a card payment works, where the transactions go, and what my platform does with each one.</p>
+
+  <!-- ===================== SANKEY ===================== -->
+  <div class="viz" id="sankey-box">
+    <h3>Where 4.8M cleared card transactions go</h3>
+    <p class="sub">Clearing records created since December 2024, by country and type of credit operation. Hover a band for the exact count.</p>
+    <div class="legend" aria-hidden="true"><span><i style="background:var(--co)"></i>Colombia</span><span><i style="background:var(--mx)"></i>Mexico</span></div>
+    <svg id="sankey" viewBox="0 0 980 360" role="img" aria-labelledby="sankey-desc">
+      <desc id="sankey-desc">Sankey diagram. 4,832,537 clearing transactions from 3 card processors: 3,251,644 in Colombia and 1,580,893 in Mexico. 4,783,817 became purchases (loans) and 48,720 cash advances.</desc>
+    </svg>
+    <div class="tip" id="sankey-tip" role="status"></div>
+    <details class="table-view"><summary>Table view</summary>
+      <table>
+        <tr><th>Country</th><th>Operation</th><th>Transactions</th></tr>
+        <tr><td>Colombia</td><td>Purchases (loans)</td><td class="n">3,224,529</td></tr>
+        <tr><td>Colombia</td><td>Cash advances</td><td class="n">27,115</td></tr>
+        <tr><td>Mexico</td><td>Purchases (loans)</td><td class="n">1,559,288</td></tr>
+        <tr><td>Mexico</td><td>Cash advances</td><td class="n">21,605</td></tr>
+        <tr><td><b>Total</b></td><td></td><td class="n"><b>4,832,537</b></td></tr>
+      </table>
+    </details>
+  </div>
+
+  <div style="height:28px"></div>
+
+  <!-- ===================== CARD NETWORK FLOW ===================== -->
+  <div class="viz" id="net-box">
+    <h3>How a card payment works</h3>
+    <p class="sub">The three moments of a credit-card purchase on a card network.</p>
+    <div class="legend" aria-hidden="true"><span><i style="background:var(--src)"></i>Information</span><span><i style="background:var(--packet)"></i>Money</span><span><i style="background:transparent;border:1.5px dashed var(--packet)"></i>Where my platform works</span></div>
+    <svg id="net" viewBox="0 0 980 560" role="img" aria-labelledby="net-desc">
+      <desc id="net-desc">Card payment flow between cardholder, merchant, acquiring bank, card network and issuing bank. 1. Authorization, in seconds: the purchase travels from the merchant through the acquirer and the network to the issuer, which approves it and holds the amount. 2. Clearing and settlement, the next day: the merchant's batch goes through the acquirer and the network, which sends clearing files to the issuer; the issuer pays the network, the acquirer and the merchant, minus fees. 3. Billing, every cycle: the issuer sends the cardholder a statement and the cardholder pays. The issuer side of clearing is where the author's platform works.</desc>
+      <defs>
+        <marker id="ah-i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--src)"/></marker>
+        <marker id="ah-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--packet)"/></marker>
+      </defs>
+      <g id="net-g"></g>
+    </svg>
+  </div>
+
+  <div style="height:28px"></div>
+
+  <!-- ===================== CONCEPTUAL VIEW ===================== -->
+  <div class="viz" id="arch-box">
+    <h3>What my platform does with every cleared transaction</h3>
+    <p class="sub">A conceptual view of the issuer side. Hover a step to see why it matters.</p>
+    <svg id="concept" viewBox="0 0 980 300" role="img" aria-labelledby="concept-desc">
+      <desc id="concept-desc">Four steps. Receive: clearing files from the card processors arrive every day. Understand: every transaction is validated and classified. Apply: it is posted to the right customer's credit account exactly once. Deliver: balances, statements, reports and insights. Underneath, every step is checked and monitored.</desc>
+      <g id="concept-g"></g>
+    </svg>
+    <div class="tip" id="arch-tip" role="status"></div>
+  </div>
+</div></main>
+
+<script>
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function fmt(n) { return n.toLocaleString("en-US"); }
+  function tipper(box, tip) {
+    return {
+      show: function (evt, html) {
+        tip.innerHTML = html; tip.classList.add("show");
+        var r = box.getBoundingClientRect(), x = (evt.clientX || r.left + r.width / 2) - r.left, y = (evt.clientY || r.top + 80) - r.top;
+        tip.style.left = Math.min(x + 14, r.width - 290) + "px"; tip.style.top = (y + 14) + "px";
+      },
+      hide: function () { tip.classList.remove("show"); }
+    };
+  }
+
+  /* ---------------- Sankey ---------------- */
+  var total = 4832537;
+  var data = {
+    countries: [{ id: "co", name: "Colombia", v: 3251644, cur: "COP 430B", color: "var(--co)" },
+                { id: "mx", name: "Mexico", v: 1580893, cur: "MXN 695M", color: "var(--mx)" }],
+    types: [{ id: "pur", name: "Purchases (loans)", v: 4783817 }, { id: "adv", name: "Cash advances", v: 48720 }],
+    flows: { co: { pur: 3224529, adv: 27115 }, mx: { pur: 1559288, adv: 21605 } }
+  };
+  var svg = document.getElementById("sankey"), H = 290, top = 30, gap = 26, nodeW = 14, minW = 2.5;
+  var k = (H - gap) / total;              // px per transaction for split columns
+  var kSrc = (H - gap) / total;
+  var X = { src: 150, mid: 470, dst: 790 };
+  var tip = tipper(document.getElementById("sankey-box"), document.getElementById("sankey-tip"));
+
+  // Node positions
+  var srcY0 = top, srcH = total * kSrc;
+  var cY = {}, y = top;
+  data.countries.forEach(function (c) { cY[c.id] = { y0: y, h: c.v * k }; y += c.v * k + gap; });
+  var tY = {}; y = top;
+  data.types.forEach(function (t) { var h = Math.max(t.v * k, minW); tY[t.id] = { y0: y, h: h }; y += h + gap; });
+  // vertically center the right column against the left
+  var gLinks = el("g", {}, svg), gNodes = el("g", {}, svg);
+
+  function band(x0, y0, x1, y1, w, color, label) {
+    var xm = (x0 + x1) / 2;
+    var p = el("path", { d: "M" + x0 + "," + y0 + " C" + xm + "," + y0 + " " + xm + "," + y1 + " " + x1 + "," + y1, class: "link", stroke: color, "stroke-width": Math.max(w, minW), tabindex: 0, "aria-label": label }, gLinks);
+    p.addEventListener("mousemove", function (e) { tip.show(e, label); });
+    p.addEventListener("focus", function (e) { tip.show(e, label); });
+    p.addEventListener("mouseleave", tip.hide); p.addEventListener("blur", tip.hide);
+  }
+  // source -> countries
+  var sCursor = srcY0;
+  data.countries.forEach(function (c) {
+    var w = c.v * kSrc;
+    band(X.src + nodeW, sCursor + w / 2, X.mid, cY[c.id].y0 + cY[c.id].h / 2, w, c.color,
+      "<b>3 processors → " + c.name + "</b>" + fmt(c.v) + " transactions (" + (100 * c.v / total).toFixed(1) + "%)");
+    sCursor += w;
+  });
+  // countries -> types
+  var inCursor = { pur: tY.pur.y0, adv: tY.adv.y0 };
+  data.countries.forEach(function (c) {
+    var out = cY[c.id].y0;
+    data.types.forEach(function (t) {
+      var v = data.flows[c.id][t.id], w = v * k, wd = Math.max(w, minW);
+      var share = t.v > 0 ? (100 * v / t.v).toFixed(1) : "0";
+      band(X.mid + nodeW, out + w / 2, X.dst, inCursor[t.id] + (t.id === "adv" ? (tY.adv.h * v / t.v) / 2 : w / 2), w, c.color,
+        "<b>" + c.name + " → " + t.name + "</b>" + fmt(v) + " transactions · " + share + "% of " + t.name.toLowerCase());
+      out += w;
+      inCursor[t.id] += t.id === "adv" ? tY.adv.h * v / t.v : w;
+    });
+  });
+  // nodes
+  el("rect", { x: X.src, y: srcY0, width: nodeW, height: srcH, fill: "var(--src)", class: "node-bar" }, gNodes);
+  var t1 = el("text", { x: X.src - 12, y: srcY0 + srcH / 2 - 8, "text-anchor": "end", class: "lbl" }, gNodes); t1.textContent = "Daily clearing files";
+  var t2 = el("text", { x: X.src - 12, y: srcY0 + srcH / 2 + 10, "text-anchor": "end", class: "lbl-sub" }, gNodes); t2.textContent = "3 card processors · 4.83M";
+  data.countries.forEach(function (c) {
+    var n = cY[c.id];
+    el("rect", { x: X.mid, y: n.y0, width: nodeW, height: n.h, fill: c.color, class: "node-bar" }, gNodes);
+    var a = el("text", { x: X.mid + nodeW + 10, y: n.y0 + Math.min(n.h / 2, 40) - 6, class: "lbl" }, gNodes); a.textContent = c.name;
+    var b = el("text", { x: X.mid + nodeW + 10, y: n.y0 + Math.min(n.h / 2, 40) + 11, class: "lbl-sub" }, gNodes);
+    b.textContent = (c.v / 1e6).toFixed(2) + "M · " + c.cur;
+  });
+  data.types.forEach(function (t) {
+    var n = tY[t.id];
+    el("rect", { x: X.dst, y: n.y0, width: nodeW, height: n.h, fill: "var(--src)", class: "node-bar" }, gNodes);
+    var a = el("text", { x: X.dst + nodeW + 10, y: n.y0 + n.h / 2 - 4, class: "lbl" }, gNodes); a.textContent = t.name;
+    var b = el("text", { x: X.dst + nodeW + 10, y: n.y0 + n.h / 2 + 13, class: "lbl-sub" }, gNodes);
+    b.textContent = (t.v >= 1e6 ? (t.v / 1e6).toFixed(2) + "M" : (t.v / 1e3).toFixed(1) + "K") + " · " + (100 * t.v / total).toFixed(1) + "%";
+  });
+
+
+  /* ---------------- Card network flow ---------------- */
+  (function () {
+    var g = document.getElementById("net-g");
+    var X = { ch: 95, me: 285, ac: 475, nw: 665, is: 870 };
+    var actors = [["ch","Cardholder","pays with the card"],["me","Merchant","point of sale"],["ac","Acquiring bank","merchant's bank"],["nw","Card network","Visa · Mastercard"],["is","Issuing bank","issues the card"]];
+    var phases = [{ y: 92,  h: 120, n: "1  Authorization", w: "in seconds" },
+                  { y: 228, h: 150, n: "2  Clearing & settlement", w: "the next day" },
+                  { y: 394, h: 120, n: "3  Billing", w: "every cycle" }];
+    phases.forEach(function (p) {
+      el("rect", { x: 0, y: p.y, width: 980, height: p.h, class: "phase-bg" }, g);
+      var a = el("text", { x: 14, y: p.y + 20, class: "phase" }, g); a.textContent = p.n;
+      var b = el("text", { x: 14, y: p.y + 36, class: "phase-when" }, g); b.textContent = p.w;
+    });
+    // highlight: issuer side of clearing
+    el("rect", { x: X.is - 82, y: 236, width: 164, height: 134, class: "mine" }, g);
+    var mt = el("text", { x: X.is, y: 362, "text-anchor": "middle", class: "mine-tag" }, g); mt.textContent = "my platform";
+    actors.forEach(function (a) {
+      var gg = el("g", { class: "net-actor" }, g);
+      el("rect", { x: X[a[0]] - 78, y: 8, width: 156, height: 54 }, gg);
+      var t1 = el("text", { x: X[a[0]], y: 31, "text-anchor": "middle", class: "t1" }, gg); t1.textContent = a[1];
+      var t2 = el("text", { x: X[a[0]], y: 49, "text-anchor": "middle", class: "t2" }, gg); t2.textContent = a[2];
+    });
+    function arrow(x1, x2, y, cls, label, labelY) {
+      var d = "M" + x1 + "," + y + " H" + x2;
+      el("path", { d: d, class: cls, "marker-end": cls === "f-money" ? "url(#ah-m)" : "url(#ah-i)" }, g);
+      if (label) { var t = el("text", { x: (x1 + x2) / 2, y: (labelY || y - 8), "text-anchor": "middle", class: "flbl" }, g); t.textContent = label; }
+      return d;
+    }
+    var pad = 10;
+    // 1 Authorization
+    arrow(X.ch + pad, X.me - pad, 140, "f-info", "taps or swipes");
+    arrow(X.me + pad, X.ac - pad, 140, "f-info", "authorization request");
+    arrow(X.ac + pad, X.nw - pad, 140, "f-info", "");
+    arrow(X.nw + pad, X.is - pad, 140, "f-info", "approve?");
+    arrow(X.is - pad, X.me + pad, 180, "f-back", "approved · amount held on the credit line", 172);
+    // 2 Clearing & settlement
+    arrow(X.me + pad, X.ac - pad, 278, "f-info", "end-of-day batch");
+    arrow(X.ac + pad, X.nw - pad, 278, "f-info", "");
+    arrow(X.nw + pad, X.is - pad, 278, "f-info", "clearing file");
+    arrow(X.is - pad, X.nw + pad, 328, "f-money", "pays", 320);
+    arrow(X.nw - pad, X.ac + pad, 328, "f-money", "settles, net of fees", 320);
+    arrow(X.ac - pad, X.me + pad, 328, "f-money", "funds", 320);
+    // 3 Billing
+    arrow(X.is - pad, X.ch + pad, 444, "f-info", "monthly statement");
+    arrow(X.ch + pad, X.is - pad, 488, "f-money", "pays the bill", 480);
+    if (reduced) return;
+    // animated dots: one cycle per phase, information then money
+    function dot(path, cls, dur, keyPoints, opacity) {
+      var c = el("circle", { r: 5, class: cls }, g);
+      var am = el("animateMotion", { path: path, dur: dur, repeatCount: "indefinite", calcMode: "linear", keyTimes: "0;0.5;1", keyPoints: keyPoints }, c);
+      el("animate", { attributeName: "opacity", dur: dur, repeatCount: "indefinite", values: opacity, keyTimes: "0;0.49;0.5;1", calcMode: "discrete" }, c);
+    }
+    dot("M" + (X.ch + pad) + ",140 H" + (X.is - pad), "dot-info", "6s", "0;1;1", "1;1;0;0");
+    dot("M" + (X.is - pad) + ",180 H" + (X.me + pad), "dot-info", "6s", "0;0;1", "0;0;1;1");
+    dot("M" + (X.me + pad) + ",278 H" + (X.is - pad), "dot-info", "7s", "0;1;1", "1;1;0;0");
+    dot("M" + (X.is - pad) + ",328 H" + (X.me + pad), "dot-money", "7s", "0;0;1", "0;0;1;1");
+    dot("M" + (X.is - pad) + ",444 H" + (X.ch + pad), "dot-info", "8s", "0;1;1", "1;1;0;0");
+    dot("M" + (X.ch + pad) + ",488 H" + (X.is - pad), "dot-money", "8s", "0;0;1", "0;0;1;1");
+  })();
+  /* ---------------- Conceptual view ---------------- */
+  (function () {
+    var g = document.getElementById("concept-g");
+    var atip = tipper(document.getElementById("arch-box"), document.getElementById("arch-tip"));
+    var steps = [
+      { t: "Receive", s: "daily clearing files", tip: "Every day the card processors confirm what was actually bought, refunded or withdrawn." },
+      { t: "Understand", s: "validate and classify", tip: "Each record is checked and identified: a purchase, a cash advance, a refund, a purchase that arrives in parts, an international purchase." },
+      { t: "Apply", s: "posted exactly once", tip: "Each transaction becomes the right debt on the right customer's credit account, never twice and never missed." },
+      { t: "Deliver", s: "balances, statements, insights", tip: "Customers get correct balances and statements; issuers get reports and analytics they can trust." }
+    ];
+    var W = 980, n = steps.length, gap = 14, w = (W - gap * (n - 1)) / n, h = 120, y = 30, tip = 26;
+    steps.forEach(function (st, i) {
+      var x = i * (w + gap);
+      var pts = i === 0
+        ? [[x, y], [x + w - tip, y], [x + w, y + h / 2], [x + w - tip, y + h], [x, y + h]]
+        : [[x, y], [x + w - tip, y], [x + w, y + h / 2], [x + w - tip, y + h], [x, y + h], [x + tip, y + h / 2]];
+      var gg = el("g", { class: "arch-node", tabindex: 0, "aria-label": st.t + ": " + st.tip }, g);
+      el("polygon", { points: pts.map(function (p) { return p.join(","); }).join(" "), class: "chev" + (i === 2 ? " hl" : "") }, gg);
+      var cx = x + w / 2 + (i === 0 ? -6 : 6);
+      var num = el("text", { x: cx, y: y + 38, "text-anchor": "middle", class: "c-num" }, gg); num.textContent = String(i + 1);
+      var a = el("text", { x: cx, y: y + 66, "text-anchor": "middle", class: "c-t1" }, gg); a.textContent = st.t;
+      var b = el("text", { x: cx, y: y + 86, "text-anchor": "middle", class: "c-t2" }, gg); b.textContent = st.s;
+      var html = "<b>" + st.t + "</b>" + st.tip;
+      gg.addEventListener("mousemove", function (e) { atip.show(e, html); });
+      gg.addEventListener("focus", function (e) { atip.show(e, html); });
+      gg.addEventListener("mouseleave", atip.hide); gg.addEventListener("blur", atip.hide);
+    });
+    // quality & monitoring layer
+    el("rect", { x: 0, y: 182, width: W, height: 46, class: "c-layer" }, g);
+    var q = el("text", { x: W / 2, y: 210, "text-anchor": "middle", class: "c-layer-t" }, g);
+    q.textContent = "Every step is checked, reconciled and monitored";
+    // outcome line
+    var o = el("text", { x: W / 2, y: 266, "text-anchor": "middle", class: "c-out" }, g);
+    o.textContent = "4.8M+ transactions · ≈ USD 160M · 8 card issuers · 2 countries";
+    if (reduced) return;
+    var c = el("circle", { r: 6, class: "packet" }, g);
+    el("animateMotion", { path: "M10," + (y + h / 2) + " H" + (W - 10), dur: "6s", repeatCount: "indefinite" }, c);
+  })();
+})();
+</script>
+<footer class="footer"><div class="wrap">© 2026 Edgar David Jiménez · <a href="index.html">Back to the CV</a></div></footer>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
