@@ -198,3 +198,9 @@ button.chip:hover { border-color: var(--lens); }
 .tp-date { font-size: .75rem; font-weight: 700; color: #fff; background: var(--navy); padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
 .tp-year.empty { display: none; }
 @media (max-width: 640px) { .tp-year { grid-template-columns: 1fr; } .tp-year-label { position: static; } }
+
+/* ---------- Deep-dive links ---------- */
+.deep-dives { margin: -14px 0 18px; font-size: .92rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.deep-dives a, .deep-link a { font-weight: 600; text-decoration: none; }
+.deep-dives a:hover, .deep-link a:hover { text-decoration: underline; }
+.deep-link { margin: 10px 0 0; font-size: .9rem; }
