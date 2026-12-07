@@ -133,7 +133,7 @@
 <section id="cases" class="section alt">
   <div class="wrap">
     <h2>Case studies</h2>
-    <p class="lead">The ten pieces of work I am proudest of: context, what I did and the measured result. Click a card to expand it, or filter by a skill in the <a href="#skills">skills</a> section.</p>
+    <p class="lead">The pieces of work I am proudest of: context, what I did and the measured result. Click a card to expand it, or filter by a skill in the <a href="#skills">skills</a> section.</p>
 
     <p class="deep-dives">Visual deep dives: <a href="clearing.html">Card clearing at scale →</a> <a href="ai-adoption.html">Leading AI adoption →</a></p>
 
@@ -405,6 +405,35 @@
             </div>
           </div>
           <p class="stack">BigQuery · Looker · Power BI · LLMs</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-bi" data-focus="leadership engineering" data-tags="BI,BigQuery,SQL,Data products,Leadership,Fintech">
+        <summary>
+          <span class="case-badges"><span class="badge-lead">Leadership</span><span class="badge-eng">Engineering</span></span>
+          <span class="case-kicker">BI and reporting · 2021 – present</span>
+          <span class="case-title">Reports and dashboards that put the numbers in people's hands</span>
+          <span class="case-result">~170 report definitions · 224 scheduled data jobs · ~119K Looker Studio queries a month</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>Each card issuer and lender needs trusted numbers: regulatory and accounting reports, daily client deliveries, and dashboards that let executives, finance, operations and clients see the business without asking the data team.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Developed and maintain the report layer: about 170 report definitions; 54 reports reworked over 155 changes, mostly maintenance and fixes.</li>
+                <li>Built an executive dashboard over 17 tenants, a cloud-cost dashboard on the billing data in BigQuery that finance leadership uses to spot cost patterns and changes, and an operations dashboard for clearing reconciliation.</li>
+                <li>Validated a client's Power BI model against the warehouse and optimized one of its queries with identical results.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li><b>224</b> scheduled data jobs across 18 tenants, with daily packages for 9 card issuers.</li>
+                <li><b>~119K</b> Looker Studio queries a month across 11 tenants: clients and executives query their own data directly.</li>
+                <li>The cost dashboard grew from 112 queries in June to <b>981</b> in November 2026.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">BigQuery · SQL · Looker Studio · Power BI · reporting pipelines</p>
         </div>
       </details>
 
@@ -700,6 +729,7 @@
           <li data-focus="leadership engineering">Built the versioned release system that runs the credit-card and lending datamarts for 20 production tenants from a single codebase. <a href="#case-releases">Case</a></li>
           <li data-focus="leadership engineering">Own the alerting and reliability practice: from the first GCP alert policies to about 100; 99.3% of scheduled production runs succeed. <a href="#case-reliability">Case</a></li>
           <li data-focus="leadership">Created a new revenue line by turning internal data infrastructure into client-facing data products. <a href="#case-products">Case</a></li>
+          <li data-focus="leadership engineering">Own the reporting and BI layer: ~170 report definitions and 224 scheduled data jobs across 18 tenants, plus executive, cloud-cost and operations dashboards that clients and executives query directly (~119K Looker Studio queries a month). <a href="#case-bi">Case</a></li>
           <li data-focus="leadership engineering">Led AI adoption in the team: estimated AI-assisted changes 9% → 39%, impact per change +10%, throughput steady. <a href="#case-ai">Case</a></li>
           <li data-focus="leadership">Raised engineering impact per change 12% while the team absorbed 38% attrition. <a href="#case-team">Case</a></li>
           <li data-focus="leadership">Scaled myself through delegation (share of team output 31% → 15%) and kept a review gate on 40% of the team's changes with a 2-hour median wait.</li>
