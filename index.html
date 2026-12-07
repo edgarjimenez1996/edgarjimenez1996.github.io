@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edgar David Jiménez · Head of Data & Data Engineering Manager</title>
+<meta name="description" content="Edgar David Jiménez — data leader and hands-on data engineer. Built and runs the data platform of a multi-tenant credit-card and lending platform in Latin America: card clearing across 3 processors, versioned datamarts for 20 tenants, AI adoption, reliability.">
+<meta property="og:title" content="Edgar David Jiménez · Head of Data & Data Engineering Manager">
+<meta property="og:description" content="Interactive CV: leadership and engineering case studies with measured impact.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // Apply saved theme before paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-lens="all">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <nav class="nav" aria-label="Sections">
+    <a class="brand" href="#top">EDJ</a>
+    <ul>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#cases">Case studies</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Bogotá, Colombia</p>
+    <h1>Edgar David Jiménez</h1>
+    <p class="role">
+      <span data-show="all">Head of Data · Data Engineering Manager · Hands-on Data &amp; ML Engineer</span>
+      <span data-show="leadership">Head of Data · Data Engineering Manager</span>
+      <span data-show="engineering">Senior / Staff Data Engineer · Analytics &amp; ML Engineering</span>
+    </p>
+
+    <div class="lens" role="radiogroup" aria-label="Choose a focus">
+      <span class="lens-label">View as</span>
+      <button type="button" role="radio" aria-checked="true" data-lens-btn="all">Full profile</button>
+      <button type="button" role="radio" aria-checked="false" data-lens-btn="leadership">Leadership</button>
+      <button type="button" role="radio" aria-checked="false" data-lens-btn="engineering">Engineering</button>
+    </div>
+
+    <div class="summary">
+      <p data-show="all">
+        I lead the data team of a multi-tenant credit-card and lending platform serving fintechs and banks in Latin America, and I still design and build the core systems myself.
+        I own the card-clearing platform (3 external processors, 8 production tenants, 4.8M+ transactions), the versioned datamarts that run for 20 production tenants from one codebase,
+        and the reliability and AI practices of the team. I report to the CTO and work with the COO on every client account.
+      </p>
+      <p data-show="leadership">
+        Data leader who took a credit-card and lending data platform from a single-service pipeline to the system of record for 10+ fintech and bank tenants, scaling reporting from launch to 100,000+ active customers.
+        I kept engineering output growing through 38% team attrition, raised impact per change 12%, turned data infrastructure into a new revenue line and led AI adoption in the team — reporting directly to the CTO and COO.
+      </p>
+      <p data-show="engineering">
+        Data and ML engineer focused on financial correctness at scale: card clearing, interest and fees, statements and tax invoices across tenants and billions of rows.
+        I build event-driven ingestion on AWS and GCP, SQL-first data products in BigQuery, Terraform-managed releases and production ML systems, and I use AI agents daily for engineering and analysis.
+      </p>
+    </div>
+
+    <div class="cta">
+      <a class="btn primary" href="#cases">See the case studies</a>
+      <a class="btn" href="https://www.linkedin.com/in/edjim1996/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/edgarjimenez1996" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="mailto:edgarjimenez1996@hotmail.com">Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ IMPACT ============================ -->
+<section id="impact" class="section">
+  <div class="wrap">
+    <h2>Impact in numbers</h2>
+    <p class="lead">Every figure links to the case study that explains how it was achieved and measured.</p>
+
+    <div class="kpis">
+      <a class="kpi" href="#case-clearing" data-lens="leadership engineering">
+        <span class="kpi-tag">Clearing</span>
+        <span class="kpi-num" data-target="4.8" data-decimals="1" data-suffix="M+">4.8M+</span>
+        <span class="kpi-label">card transactions cleared across 3 processors, 8 tenants and 2 countries</span>
+        <span class="kpi-sub">≈ USD 160M at current rates</span>
+      </a>
+      <a class="kpi" href="#case-releases" data-lens="leadership engineering">
+        <span class="kpi-tag">Platform</span>
+        <span class="kpi-num" data-target="20" data-suffix="">20</span>
+        <span class="kpi-label">production tenants running the datamarts from one versioned codebase</span>
+      </a>
+      <a class="kpi" href="#case-products" data-lens="leadership engineering">
+        <span class="kpi-tag">Scale</span>
+        <span class="kpi-num" data-target="100" data-suffix="K+">100K+</span>
+        <span class="kpi-label">active customers on the digital-banking reporting platform, from launch</span>
+      </a>
+      <a class="kpi" href="#case-history" data-lens="engineering">
+        <span class="kpi-tag">Efficiency</span>
+        <span class="kpi-num" data-target="180" data-suffix="×">180×</span>
+        <span class="kpi-label">less storage for financial history</span>
+        <span class="kpi-sub">5.2 TB → 29 GB per year</span>
+      </a>
+      <a class="kpi" href="#case-team" data-lens="leadership">
+        <span class="kpi-tag">Team</span>
+        <span class="kpi-num" data-target="12" data-prefix="+" data-suffix="%">+12%</span>
+        <span class="kpi-label">engineering impact per change while absorbing 38% attrition</span>
+      </a>
+      <a class="kpi" href="#case-team" data-lens="leadership">
+        <span class="kpi-tag">Quality</span>
+        <span class="kpi-num" data-target="40" data-suffix="%">40%</span>
+        <span class="kpi-label">of the team's changes reviewed by me, median wait 2 hours</span>
+        <span class="kpi-sub">1,180+ merge requests</span>
+      </a>
+      <a class="kpi" href="#case-reliability" data-lens="leadership engineering">
+        <span class="kpi-tag">Reliability</span>
+        <span class="kpi-num" data-target="99.3" data-decimals="1" data-suffix="%">99.3%</span>
+        <span class="kpi-label">of scheduled production runs finish successfully</span>
+        <span class="kpi-sub">4,267 runs in 30 days</span>
+      </a>
+      <a class="kpi" href="#case-ai" data-lens="leadership engineering">
+        <span class="kpi-tag">AI adoption</span>
+        <span class="kpi-num" data-target="39" data-suffix="%">39%</span>
+        <span class="kpi-label">estimated AI-assisted changes in the team, up from 9%</span>
+        <span class="kpi-sub">impact per change +10%, throughput steady</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CASE STUDIES ============================ -->
+<section id="cases" class="section alt">
+  <div class="wrap">
+    <h2>Case studies</h2>
+    <p class="lead">Context, what I did and the measured result. Click a card to expand it, or filter by a skill in the <a href="#skills">skills</a> section.</p>
+
+    <div class="filter-banner" id="filter-banner" hidden>
+      Showing case studies that use <strong id="filter-name"></strong>
+      <button type="button" class="link-btn" id="filter-clear">Clear filter ×</button>
+    </div>
+    <div class="case-tools">
+      <button type="button" class="link-btn" id="expand-all">Expand all</button>
+      <button type="button" class="link-btn" id="collapse-all">Collapse all</button>
+    </div>
+
+    <div class="cases">
+
+      <details class="case" id="case-clearing" data-lens="leadership engineering" data-tags="AWS Lambda,DynamoDB,S3,GCP,Python,Event-driven,Architecture,Fintech">
+        <summary>
+          <span class="case-kicker">Platform ownership · 2024 – present</span>
+          <span class="case-title">Multi-processor card clearing platform</span>
+          <span class="case-result">4.8M+ transactions · COP 430B + MXN 695M (≈ USD 160M) · 140K+ customers</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>Card issuers on the platform receive daily clearing files from external card processors. Every file has to become the right loan, advance, payment or reversal in the credit core, exactly once, for each tenant and currency.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Designed and own the clearing platform for 3 external processors (Dock, Pomelo, Paymentology) and 8 production tenants in Colombia and Mexico.</li>
+                <li>Event-driven pipeline: S3-triggered classification Lambdas, file processing, a DynamoDB Streams chain that feeds the credit core, and a GCP processor for one of the processors.</li>
+                <li>Handled multi-part (multi-clearing) presentments and wrote a replayable reprocessing method that needs no changes in the core.</li>
+                <li>Every record carries its origin, so clearing volume, amounts and failures are measurable per tenant at any time.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li><b>4.8M+</b> transactions cleared since December 2024.</li>
+                <li><b>COP 430B + MXN 695M</b>, about USD 160M at current exchange rates.</li>
+                <li><b>140K+</b> customers across the clearing tenants; the largest tenant alone has 47K+.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">AWS Lambda · S3 · DynamoDB Streams · GCP Cloud Run · BigQuery · Python · Terraform</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-releases" data-lens="leadership engineering" data-tags="Terraform,BigQuery,Cloud Run,Python,SQL,Architecture,Data products">
+        <summary>
+          <span class="case-kicker">Architecture · 2023 – present</span>
+          <span class="case-title">Versioned release system for multi-tenant datamarts</span>
+          <span class="case-result">20 production tenants · one codebase · version pinned per tenant</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>Each client tenant needs credit-card or lending datamarts built from its own copy of the core database. Copying code per tenant does not scale and makes every fix a multi-repo change.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Built one Terraform module that deploys the datamart service, its BigQuery datasets and schedules, with the code version and dataset version pinned per tenant.</li>
+                <li>A new tenant or a new version ships as a small configuration change, and tenants can move to a new release independently.</li>
+                <li>Led the releases of the SQL-native engine (1.2.0, September 2026) and of the full charge-history model (1.2.1, November 2026).</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li><b>20</b> production tenants (32 with non-production environments) on a single codebase.</li>
+                <li>Credit-card and lending datamarts served from the same module.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">Terraform · BigQuery · Cloud Run · Cloud Scheduler · Python · SQL</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-history" data-lens="engineering" data-tags="BigQuery,SQL,Data modeling,SCD2,Architecture">
+        <summary>
+          <span class="case-kicker">Data modeling · 2026</span>
+          <span class="case-title">Charge history as an append-only SCD2 log</span>
+          <span class="case-result">~180× less storage · 5.2 TB → 29 GB per year</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>Clients needed the full history of every charge (interest, fees, adjustments) on a ledger of 70M+ charges. Daily snapshots would have grown by about 5.2 TB a year.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Compared five designs and chose an append-only change log with SCD Type 2 validity ranges: only the rows that change are stored, about 315K versions a day.</li>
+                <li>Tested it in alpha and QA against the previous model before production.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li>About <b>29 GB a year</b> instead of 5.2 TB, roughly <b>180×</b> less storage.</li>
+                <li>In production since November 2026.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">BigQuery · SQL · SCD Type 2 · partitioning and clustering</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-memory" data-lens="engineering" data-tags="Python,BigQuery,Cloud Run,Performance,pandas">
+        <summary>
+          <span class="case-kicker">Performance · 2026</span>
+          <span class="case-title">Breaking the 32 GB memory ceiling of the datamart ETL</span>
+          <span class="case-result">Peak memory 30.8 GB → 328 MB · run time 21.5 → 2.1 min</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>The datamart service of one of the largest tenants hit the 32 GB Cloud Run memory limit, the maximum available. Scaling up was no longer an option.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Built a profiling harness that measured real process memory per step. The cost came from nested <code>ARRAY&lt;STRUCT&gt;</code> columns turned into Python objects, not from row counts: 30K rows used 7.3 GB, and <code>DataFrame.memory_usage</code> under-reported it by up to 1,193×.</li>
+                <li>Showed that BigQuery execution was only about 2 of the ~12 minutes of a run; the rest was data transfer and object construction.</li>
+                <li>Redesigned the pipeline to assemble the tables inside BigQuery with <code>CREATE TABLE AS SELECT</code>, with no DataFrame step.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li>Controlled production run, same data and same minute: run time <b>21.5 → 2.1 minutes</b> and peak memory <b>30.8 GB → 328 MB</b>.</li>
+                <li>Compute (vCPU and memory seconds) <b>−90%</b> and BigQuery queries 26 → 4; the work moved into the warehouse engine (slot time +87%).</li>
+                <li>Released as the SQL-native engine of version 1.2.0 (September 2026).</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">Python · pandas · BigQuery · Cloud Run · profiling</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-correctness" data-lens="leadership engineering" data-tags="SQL,BigQuery,Fintech,Data quality">
+        <summary>
+          <span class="case-kicker">Financial correctness · 2025 – 2026</span>
+          <span class="case-title">Finding and fixing money errors at scale</span>
+          <span class="case-result">≈ USD 82K of interest corrected · 1.9M charges recovered in reports · 7,500 duplicate tax invoices stopped</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>In regulated lending, a wrong filter or a duplicated event shows up as a wrong balance, a wrong statement or a wrong tax invoice for real customers.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Led an interest remediation for one client from root cause to corrected balances and client communication.</li>
+                <li>Found a 7-day filter in a statements pipeline that was dropping charges and debt from the client's reports.</li>
+                <li>Detected duplication in a payment-complement flow before duplicate electronic tax invoices (CFDI) reached customers.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li>About <b>USD 82K</b> (MXN 1.52M) of incorrectly charged interest corrected across 210K charges, 26K loans and 5K accounts.</li>
+                <li><b>1.9M</b> charges and MXN 3.75M of debt restored to the reports.</li>
+                <li>About <b>7,500</b> duplicate tax invoices prevented.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">SQL · BigQuery · statements · CFDI</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-reliability" data-lens="leadership engineering" data-tags="GCP,Terraform,Cloud Monitoring,Reliability,Python">
+        <summary>
+          <span class="case-kicker">Reliability · 2023 – present</span>
+          <span class="case-title">Alerting and reliability practice</span>
+          <span class="case-result">From the first alert policy to ~100 · 99.3% of scheduled runs succeed</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>More than 140 scheduled runs a day (database copies, datamarts, statements, clearing) across tenants. Failures must be caught before clients notice, without drowning the team in noise.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Wrote the first GCP alert policies of the platform as Terraform in 2023 (log-based error alerts and notification channels for the datamart ETL, in 4 environments).</li>
+                <li>Led their growth to about 100 policies for the main production tenants: errors, memory, execution time, scheduler failures, scheduled queries and dataset monitoring, with alerts opening tickets automatically.</li>
+                <li>Built a log-based method that labels each alert as a real failure, a run recovered by retry, or noise.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li><b>99.3%</b> of 4,267 scheduled production runs ended successfully in a 30-day window.</li>
+                <li><b>54%</b> of runs with a failed attempt recovered through retry, which is why alerts should fire on the final outcome.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">Cloud Monitoring · log-based metrics · Cloud Scheduler · Terraform · Jira</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-ai" data-lens="leadership engineering" data-tags="AI agents,LLMs,MCP,Leadership,Statistics">
+        <summary>
+          <span class="case-kicker">AI adoption · 2026</span>
+          <span class="case-title">Bringing AI agents into the team's engineering</span>
+          <span class="case-result">Estimated AI-assisted changes 9% → 39% · impact per change +10% · throughput steady</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>AI coding agents promise speed, but the useful question for a manager is what actually changes in the team's output, measured, not assumed.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Brought AI coding agents and MCP integrations (GitLab, platform configuration) into daily engineering and code review.</li>
+                <li>Co-developed a conversational AI agent over the data warehouse so clients can explore their business data in natural language.</li>
+                <li>Measured the effect with a before/after comparison over the full GitLab and Jira history, using permutation tests.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li>Estimated share of AI-assisted changes rose from <b>9% to 39%</b> (signals in code and commits; explicit AI co-authorship went from 0% to 8.5%).</li>
+                <li>Impact per change rose <b>10%</b> (statistically significant, p = 0.04) and documentation per change nearly <b>tripled</b>.</li>
+                <li>Throughput held steady: AI improved the quality and context of each change, not the volume.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">AI coding agents · MCP · LLMs · permutation tests</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-team" data-lens="leadership" data-tags="Leadership,Hiring,Delegation,Code review">
+        <summary>
+          <span class="case-kicker">Team leadership · 2023 – present</span>
+          <span class="case-title">Growing impact through 38% attrition</span>
+          <span class="case-result">Impact per change +12% · my share of output 31% → 15% · review wait 2 hours</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>I moved from top individual contributor to manager of a team of up to 8 data and infrastructure engineers. In 2025, 3 of 8 engineers left.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Re-planned ownership after each departure and focused the team on higher-value work.</li>
+                <li>Delegated delivery while keeping a review gate on the team's changes.</li>
+                <li>Ran end-to-end hiring: role definition, technical assessments, interviews and final decisions, with People/HR on workforce planning.</li>
+                <li>Protected focus time by cutting meeting load from a 4.3-hour daily peak to about 2.5 hours.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li>Engineering impact per change rose from 1.58 to <b>1.77 (+12%)</b>.</li>
+                <li>My share of team output fell from 31% to <b>15%</b> while new delivery grew from 33% to 52% of my own work.</li>
+                <li><b>40%</b> of the team's changes (1,180+ merge requests) reviewed by me, with a median wait of 2 hours.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">People management · hiring · delegation · code review</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-products" data-lens="leadership" data-tags="BigQuery,Data products,LLMs,BI,Leadership">
+        <summary>
+          <span class="case-kicker">Data products · 2023 – present</span>
+          <span class="case-title">From internal pipeline to revenue-generating data products</span>
+          <span class="case-result">New revenue line · 100K+ active customers on the reporting platform</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>Clients needed trusted, analytics-ready data about their own portfolios, and the data warehouse was only an internal reporting tool.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Turned the internal data infrastructure into client-facing data products that clients connect their own BI and analytics teams to.</li>
+                <li>Built the data warehouse behind both the BI tools and a conversational AI agent.</li>
+                <li>Advised client executives on data strategy and on prioritizing project portfolios worth millions of dollars.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li>A <b>new revenue line</b> for the company from data products.</li>
+                <li>A digital-banking reporting platform scaled from launch to <b>100K+</b> active customers.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">BigQuery · Looker · Power BI · LLMs</p>
+        </div>
+      </details>
+
+      <details class="case" id="case-analytics" data-lens="leadership engineering" data-tags="LLMs,Statistics,Python,Leadership">
+        <summary>
+          <span class="case-kicker">People analytics · 2026</span>
+          <span class="case-title">An unbiased performance framework for engineering teams</span>
+          <span class="case-result">3,400+ changes classified blind by 3 AI raters with consensus</span>
+        </summary>
+        <div class="case-body">
+          <div class="stars">
+            <div><h4>Context</h4><p>Counting commits or tickets rewards the wrong behavior. I wanted performance conversations based on the impact of the work, without bias toward any person.</p></div>
+            <div><h4>What I did</h4>
+              <ul>
+                <li>Wrote a scoring rubric for the impact of each change and had LLM raters classify every merge request blind to the author.</li>
+                <li>Used three independent raters with consensus, checked by mixing 150 consensus-labeled changes back in blind (82.7% exact agreement, weighted kappa 0.75), and permutation tests for before/after questions.</li>
+              </ul>
+            </div>
+            <div><h4>Result</h4>
+              <ul class="results">
+                <li><b>3,400+</b> changes classified across the full GitLab and Jira history of the team.</li>
+                <li>The basis for the team metrics on this page (impact per change, delegation, AI adoption).</li>
+              </ul>
+            </div>
+          </div>
+          <p class="stack">Python · LLM classification · rubric design · permutation tests</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EXPERIENCE ============================ -->
+<section id="experience" class="section">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lead lens-hint" data-show="leadership">Leadership view: management achievements are highlighted.</p>
+    <p class="lead lens-hint" data-show="engineering">Engineering view: technical achievements are highlighted.</p>
+
+    <ol class="timeline">
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Data &amp; Analytics Engineering Manager</h3>
+          <span class="tl-date">Dec 2023 – Present</span>
+        </div>
+        <p class="tl-org">MO Credit Management Platform — credit-card and lending platform for Latin American fintechs · Remote</p>
+        <ul class="bullets">
+          <li data-focus="leadership engineering">Designed and own the card-clearing platform for 3 external processors and 8 production tenants in Colombia and Mexico: 4.8M+ transactions cleared since December 2024 (≈ USD 160M). <a href="#case-clearing">Case</a></li>
+          <li data-focus="leadership engineering">Built the versioned release system that runs the credit-card and lending datamarts for 20 production tenants from a single codebase. <a href="#case-releases">Case</a></li>
+          <li data-focus="leadership engineering">Own the alerting and reliability practice: from the first GCP alert policies to about 100; 99.3% of scheduled production runs succeed. <a href="#case-reliability">Case</a></li>
+          <li data-focus="leadership">Created a new revenue line by turning internal data infrastructure into client-facing data products. <a href="#case-products">Case</a></li>
+          <li data-focus="leadership engineering">Led AI adoption in the team: estimated AI-assisted changes 9% → 39%, impact per change +10%, throughput steady. <a href="#case-ai">Case</a></li>
+          <li data-focus="leadership">Raised engineering impact per change 12% while the team absorbed 38% attrition. <a href="#case-team">Case</a></li>
+          <li data-focus="leadership">Scaled myself through delegation (share of team output 31% → 15%) and kept a review gate on 40% of the team's changes with a 2-hour median wait.</li>
+          <li data-focus="engineering">Cut the datamart ETL's peak memory from 30.8 GB to 328 MB and its run time from 21.5 to 2.1 minutes by moving table assembly into BigQuery. <a href="#case-memory">Case</a></li>
+          <li data-focus="engineering">Designed the charge history as an append-only SCD2 log: ~180× less storage. <a href="#case-history">Case</a></li>
+          <li data-focus="leadership engineering">Corrected about USD 82K of interest, restored 1.9M charges to client reports and stopped about 7,500 duplicate tax invoices. <a href="#case-correctness">Case</a></li>
+          <li data-focus="leadership">Ran end-to-end hiring for the data team and partnered with People/HR on workforce planning.</li>
+          <li data-focus="leadership">Led the response to a client's critical security audit finding and the architecture handover to an external operations team.</li>
+          <li data-focus="leadership">Advised client executives on data strategy and on prioritizing project portfolios worth millions of dollars.</li>
+        </ul>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Data &amp; MLOps Engineer</h3>
+          <span class="tl-date">Dec 2020 – Nov 2023</span>
+        </div>
+        <p class="tl-org">MO Credit Management Platform · Remote</p>
+        <ul class="bullets">
+          <li data-focus="leadership engineering">Highest-output engineer on the team (37 merge requests a month at peak), which led to my promotion to manager in December 2023.</li>
+          <li data-focus="engineering">Built the RDS-to-BigQuery replication and the first datamart versions, which became the reporting base every client tenant still runs on.</li>
+          <li data-focus="engineering">Shipped real-time scoring APIs (segmentation, clustering, classification, business rules) reaching 10,000+ customers at a major Mexican bank, integrated with the credit bureau.</li>
+          <li data-focus="engineering">Replaced a paid third-party geodata tool with an in-house async scraper scaling to 100,000+ concurrent requests.</li>
+          <li data-focus="leadership engineering">Led a working group of 12+ data engineers to standardize ML deployment on GCP (Vertex AI, GPUs/TPUs).</li>
+          <li data-focus="engineering">Deployed batch and streaming ETL and distributed computing (Spark, Dask, Dataproc, EMR, Glue) for client portfolios in South America.</li>
+          <li data-focus="engineering">Shipped end-to-end ML systems (DVC, Weights &amp; Biases, MLflow, Kubeflow, TFX, FastAPI, Kubernetes) with CI/CD on Git and Terraform.</li>
+          <li data-focus="engineering">Wrote the platform's first GCP alerting policies as Terraform, in 4 environments.</li>
+        </ul>
+      </li>
+
+      <li class="tl-item">
+        <div class="tl-head">
+          <h3>Power Systems / Energy Engineering Intern</h3>
+          <span class="tl-date">Aug 2019 – Aug 2020</span>
+        </div>
+        <p class="tl-org">Ecopetrol — Vice-presidency of Engineering and Projects · Colombia</p>
+        <ul class="bullets">
+          <li data-focus="engineering">Engineering thesis for the Oriente Hub project: transient stability of the Rubiales field power system integrating solar and synchronous generation.</li>
+          <li data-focus="engineering">Designed and verified electrical supply, generation and lightning protection across 5+ oil-field and pumping-station sites.</li>
+          <li data-focus="leadership">Supported project managers in technical reviews with clients, partners, subcontractors and vendors.</li>
+        </ul>
+      </li>
+
+      <li class="tl-item small">
+        <div class="tl-head">
+          <h3>Earlier</h3>
+          <span class="tl-date">2012 – 2021</span>
+        </div>
+        <ul class="bullets">
+          <li data-focus="engineering">Freelance computer engineer (2012 – 2018): systems, networks, virtualization and software.</li>
+          <li data-focus="leadership">Exam room lead for national standardized tests, ICFES (2017 – 2021, seasonal): ran sessions of 40+ students.</li>
+          <li data-focus="engineering">Student assistant, Universidad Nacional de Colombia (2018).</li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================ SKILLS ============================ -->
+<section id="skills" class="section alt">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lead">Click a highlighted skill to see the case studies where I used it.</p>
+
+    <div class="skill-groups">
+      <div class="skill-group" data-lens="leadership">
+        <h3>Leadership</h3>
+        <div class="chips">
+          <button type="button" class="chip" data-skill="Leadership">Team leadership</button>
+          <button type="button" class="chip" data-skill="Hiring">Hiring</button>
+          <button type="button" class="chip" data-skill="Delegation">Delegation</button>
+          <button type="button" class="chip" data-skill="Code review">Code review</button>
+          <button type="button" class="chip" data-skill="Data products">Data products &amp; monetization</button>
+          <span class="chip static">Stakeholder &amp; client management (EN/ES)</span>
+          <span class="chip static">Data strategy &amp; governance</span>
+        </div>
+      </div>
+      <div class="skill-group" data-lens="engineering">
+        <h3>Cloud &amp; data platforms</h3>
+        <div class="chips">
+          <button type="button" class="chip" data-skill="BigQuery">BigQuery</button>
+          <button type="button" class="chip" data-skill="Cloud Run">Cloud Run</button>
+          <button type="button" class="chip" data-skill="GCP">GCP</button>
+          <button type="button" class="chip" data-skill="AWS Lambda">AWS Lambda</button>
+          <button type="button" class="chip" data-skill="DynamoDB">DynamoDB</button>
+          <button type="button" class="chip" data-skill="S3">S3</button>
+          <span class="chip static">Dataproc · EMR · Glue · Vertex AI</span>
+        </div>
+      </div>
+      <div class="skill-group" data-lens="engineering">
+        <h3>Engineering</h3>
+        <div class="chips">
+          <button type="button" class="chip" data-skill="Python">Python</button>
+          <button type="button" class="chip" data-skill="SQL">SQL</button>
+          <button type="button" class="chip" data-skill="Terraform">Terraform</button>
+          <button type="button" class="chip" data-skill="Architecture">Architecture</button>
+          <button type="button" class="chip" data-skill="Event-driven">Event-driven systems</button>
+          <button type="button" class="chip" data-skill="Performance">Performance profiling</button>
+          <button type="button" class="chip" data-skill="pandas">pandas</button>
+          <span class="chip static">Airflow · Spark · Dask · Docker · Kubernetes · GitLab CI/CD</span>
+        </div>
+      </div>
+      <div class="skill-group" data-lens="engineering">
+        <h3>Data modeling &amp; quality</h3>
+        <div class="chips">
+          <button type="button" class="chip" data-skill="Data modeling">Data modeling</button>
+          <button type="button" class="chip" data-skill="SCD2">SCD Type 2</button>
+          <button type="button" class="chip" data-skill="Data quality">Data quality</button>
+          <button type="button" class="chip" data-skill="Fintech">Fintech &amp; payments data</button>
+        </div>
+      </div>
+      <div class="skill-group" data-lens="leadership engineering">
+        <h3>AI &amp; analytics</h3>
+        <div class="chips">
+          <button type="button" class="chip" data-skill="AI agents">AI coding agents</button>
+          <button type="button" class="chip" data-skill="LLMs">LLMs</button>
+          <button type="button" class="chip" data-skill="MCP">MCP integrations</button>
+          <button type="button" class="chip" data-skill="Statistics">Statistics</button>
+          <button type="button" class="chip" data-skill="BI">BI (Looker, Power BI)</button>
+          <span class="chip static">MLflow · Kubeflow · TFX · DVC · W&amp;B</span>
+        </div>
+      </div>
+      <div class="skill-group" data-lens="leadership engineering">
+        <h3>Reliability</h3>
+        <div class="chips">
+          <button type="button" class="chip" data-skill="Reliability">Reliability</button>
+          <button type="button" class="chip" data-skill="Cloud Monitoring">Cloud Monitoring</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROJECTS ============================ -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <h2>Personal projects</h2>
+    <div class="projects">
+      <article class="project">
+        <span class="badge">In progress</span>
+        <h3>Colombian Electricity Market Monitor</h3>
+        <p>A data platform on GCP that tracks the Colombian wholesale electricity market every day and explains what moves the spot price: rainfall, hydro inflows, reservoirs, El Niño, thermal dispatch and demand, with a price forecast. Combines my electrical engineering background with data engineering.</p>
+        <p class="stack">Cloud Run Jobs · Cloud Storage · BigQuery · dbt · BigQuery ML · Terraform · GitHub Actions</p>
+        <a class="btn small" href="https://github.com/edgarjimenez1996/electrical_markets" target="_blank" rel="noopener">Repository</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EDUCATION ============================ -->
+<section id="education" class="section alt">
+  <div class="wrap">
+    <h2>Education &amp; certifications</h2>
+    <div class="edu-grid">
+      <div>
+        <h3>Education</h3>
+        <ul class="plain">
+          <li><b>B.Sc. Electrical Engineering</b><br>Universidad Nacional de Colombia · 2014 – 2020<br><span class="muted">Energy, microgrids, power systems. Thesis: transient stability of the Rubiales field power system.</span></li>
+          <li><b>Electronics Engineering studies</b> (not completed)<br>Universidad Distrital Francisco José de Caldas · 2014 – 2021</li>
+        </ul>
+        <h3>Languages</h3>
+        <ul class="plain">
+          <li><b>Spanish</b> — native</li>
+          <li><b>English</b> — bilingual, EF SET C2 Proficient</li>
+          <li><b>French</b> — basic</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Certifications</h3>
+        <ul class="plain certs">
+          <li><a href="https://coursera.org/share/3c1192f636c397a5272cd84196202f22" target="_blank" rel="noopener">Google Data Engineering Professional Certificate</a> <span class="muted">· Google · Coursera</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/specialization/8LBVSW7MWJGT" target="_blank" rel="noopener">Machine Learning Engineering for Production (MLOps)</a> <span class="muted">· DeepLearning.AI · Coursera · 2022</span></li>
+          <li><a href="https://mycourse.app/CsvVAA4Yz37uuXas5" target="_blank" rel="noopener">Iterative Tools for Data Scientists (DVC)</a> <span class="muted">· Iterative · 2022</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/professional-cert/BAHTYYLKH2ME" target="_blank" rel="noopener">TensorFlow Developer Specialization</a> <span class="muted">· DeepLearning.AI · Coursera · 2020</span></li>
+          <li><a href="https://www.coursera.org/account/accomplishments/specialization/C8Y588NP45X5" target="_blank" rel="noopener">Machine Learning with TensorFlow on Google Cloud</a> <span class="muted">· Google · Coursera · 2020</span></li>
+          <li><a href="https://coursera.org/share/970a1480ac14b5377bb63d1c2a4a2027" target="_blank" rel="noopener">Formulation and Evaluation of Complex Projects</a> <span class="muted">· Universidad de los Andes · Coursera · 2020</span></li>
+          <li>Kubernetes in Google Cloud <span class="muted">· Google</span></li>
+          <li>School of DevOps &amp; Cloud Infrastructure <span class="muted">· Endava · 2022</span></li>
+          <li><a href="https://s3.amazonaws.com/verify.edx.org/downloads/7b50eb6c2b7242bf89de4a25269a0426/Certificate.pdf" target="_blank" rel="noopener">Introduction to Computer Science and Programming</a> <span class="muted">· MITx on edX · 2013</span></li>
+          <li><a href="https://s3.amazonaws.com/verify.edxonline.org/downloads/2cfe74b54c2d4f82bea88c3d77a6da0f/6002x_Certificate-70597.pdf" target="_blank" rel="noopener">Circuits and Electronics 6.002x</a> <span class="muted">· MITx on edX · 2012</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section id="contact" class="section contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lead">Interested in Head of Data, Data Engineering Manager or senior data and ML engineering roles.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:edgarjimenez1996@hotmail.com">edgarjimenez1996@hotmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/edjim1996/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/edgarjimenez1996" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="muted small-print">Outside work I apply the same data-driven, risk-aware approach to investing across equities, fixed income and digital assets. Figures on this page come from production systems and internal analyses; client names are omitted on purpose.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">© <span id="year">2026</span> Edgar David Jiménez · Built with plain HTML, CSS and JavaScript · Hosted on GitHub Pages</div>
+</footer>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
