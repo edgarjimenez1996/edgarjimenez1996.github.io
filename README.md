@@ -2,7 +2,7 @@
 
 Interactive CV of Edgar David Jiménez — data leader and hands-on data engineer.
 
-**Live site:** https://edgarjimenez1996.github.io (once GitHub Pages is enabled)
+**Live site:** https://edgarjimenez1996.github.io
 
 ## What the page does
 - **One page, both sides of the work:** every case study and project is labeled *Leadership*, *Engineering* or both.
